@@ -1,0 +1,86 @@
+STREAMFLIX CONTENT ANALYTICS
+
+PHASE 1: DATA CLEANING AND QUALITY REPORT
+
+1. DATA OVERVIEW
+
+A total of six datasets were loaded and analysed.
+
+Total records: 979,000
+
+Dataset| Rows| Columns
+Subscribers| 15,000| 14
+Titles| 9,000| 21
+Watch History| 650,000| 10
+Ratings| 130,000| 5
+Reviews| 110,000| 7
+Watchlist| 65,000| 5
+
+2. MISSING VALUES
+
+The following missing values were identified:
+
+- Subscribers – churn_date: 11,199 missing values.
+- Titles – license_expiry: 1,966 missing values.
+- Other columns: No missing values.
+
+Explanation:
+
+These missing values were retained instead of being deleted. Blank churn dates may indicate subscribers without a recorded churn date, such as active subscribers. Blank license expiry dates may indicate that expiry information is unavailable.
+
+3. DUPLICATE CHECK
+
+Duplicate records were checked in all six datasets.
+
+Result: No duplicate rows were found in any of the six datasets.
+
+4. DATA TYPE CHECK
+
+The data types of all columns were checked.
+
+Date columns were converted from object format into proper datetime format using Python Pandas.
+
+The date columns converted include:
+
+- Subscribers: signup_date, churn_date
+- Titles: date_added, license_expiry
+- Watch History: watch_date
+- Ratings: rating_date
+- Reviews: review_date
+- Watchlist: added_date
+
+5. DATA VALIDATION
+
+Validation| Result
+Watch duration greater than content duration| Passed – 0 invalid records
+Completion percentage validation| Passed – 0 mismatches
+Watch History subscriber IDs| Passed – 0 invalid IDs
+Watch History title IDs| Passed – 0 invalid IDs
+Subscriber date validation| Passed – 0 invalid dates
+Active subscriber churn date validation| Passed – 0 invalid records
+Rating validation (1–5)| Passed – 0 invalid ratings
+Review sentiment validation| Passed
+Ratings subscriber and title IDs| Passed – 0 invalid IDs
+Reviews subscriber and title IDs| Passed – 0 invalid IDs
+Watchlist subscriber and title IDs| Passed – 0 invalid IDs
+
+6. CLEANING ACTIONS PERFORMED
+
+- Loaded all six CSV files using Python Pandas.
+- Checked dataset sizes and column names.
+- Identified missing values.
+- Checked duplicate records.
+- Checked and converted date columns into datetime format.
+- Examined numeric values and data types.
+- Validated watch duration and completion percentages.
+- Checked subscriber and title ID relationships across datasets.
+- Validated subscriber dates, ratings and review sentiments.
+- Saved all six cleaned datasets as separate CSV files.
+
+7. CONCLUSION
+
+All six datasets were successfully loaded, checked and cleaned using Python Pandas.
+
+The data quality checks showed no duplicate rows and no invalid records in the validations performed. Missing values in the churn_date and license_expiry columns were retained because they may contain meaningful information.
+
+The cleaned datasets are now ready for further analysis and visualisation in the next phase.
